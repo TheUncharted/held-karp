@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/TheUncharted/held-karp/compare/v0.1.2...v0.1.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* **py:** enable pyo3 generate-import-lib for Windows wheel builds ([d892e54](https://github.com/TheUncharted/held-karp/commit/d892e5406008725eabfbbdfdb4665a01747dd939))
+
 ## [0.1.2](https://github.com/TheUncharted/held-karp/compare/v0.1.1...v0.1.2) (2026-12-14)
 
 
