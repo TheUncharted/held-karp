@@ -85,3 +85,24 @@ def test_deterministic_tie_breaking():
     path2, cost2 = held_karp.solve(matrix)
     assert path1 == path2
     assert cost1 == cost2
+
+
+def test_all_infinite_distances_returns_valid_permutation():
+    dist = np.full((5, 5), np.inf)
+    np.fill_diagonal(dist, 0.0)
+    path, cost = held_karp.solve_flat(dist.ravel().tolist(), 5)
+    assert path == [0, 1, 2, 3, 4]
+    assert np.isinf(cost)
+
+
+def test_partial_infinite_distances_finds_finite_tour():
+    inf = float("inf")
+    matrix = [
+        [0.0, inf, 1.0, inf],
+        [inf, 0.0, inf, 3.0],
+        [inf, 2.0, 0.0, inf],
+        [4.0, inf, inf, 0.0],
+    ]
+    path, cost = held_karp.solve(matrix)
+    assert path == [0, 2, 1, 3]
+    assert cost == 10.0

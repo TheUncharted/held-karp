@@ -98,7 +98,7 @@ fn held_karp_inner(dist: &[f64], n: usize) -> (Vec<usize>, f64) {
             }
             let cost =
                 dist[ni * n + nj] + recurse(nj, mask ^ (1 << nj), dist, n, num_sets, dp, choice);
-            if cost < min_cost {
+            if best_nj == 0 || cost < min_cost {
                 min_cost = cost;
                 best_nj = nj;
             }
@@ -271,5 +271,49 @@ mod tests {
         let (path, cost) = solve(&dist, 5).unwrap();
         assert_eq!(cost, 19.0);
         assert_eq!(path[0], 0);
+    }
+
+    #[test]
+    fn test_all_infinite_distances_returns_valid_permutation() {
+        let mut dist = vec![f64::INFINITY; 5 * 5];
+        for i in 0..5 {
+            dist[i * 5 + i] = 0.0;
+        }
+        let (path, cost) = solve(&dist, 5).unwrap();
+        assert_eq!(path, vec![0, 1, 2, 3, 4]);
+        assert!(cost.is_infinite());
+    }
+
+    #[test]
+    fn test_partial_infinite_distances_finds_finite_tour() {
+        // Only tour 0 -> 2 -> 1 -> 3 -> 0 is finite (cost = 1 + 2 + 3 + 4 = 10)
+        let inf = f64::INFINITY;
+        let dist = vec![
+            0.0, inf, 1.0, inf, // from 0
+            inf, 0.0, inf, 3.0, // from 1
+            inf, 2.0, 0.0, inf, // from 2
+            4.0, inf, inf, 0.0, // from 3
+        ];
+        let (path, cost) = solve(&dist, 4).unwrap();
+        assert_eq!(path, vec![0, 2, 1, 3]);
+        assert_eq!(cost, 10.0);
+    }
+
+    #[test]
+    fn test_disconnected_node_returns_valid_permutation() {
+        // Node 3 is unreachable from all others; every tour costs inf, must still be a permutation
+        let inf = f64::INFINITY;
+        let dist = vec![
+            0.0, 1.0, 2.0, inf, // from 0
+            1.0, 0.0, 1.0, inf, // from 1
+            2.0, 1.0, 0.0, inf, // from 2
+            inf, inf, inf, 0.0, // from 3
+        ];
+        let (path, cost) = solve(&dist, 4).unwrap();
+        let mut sorted = path.clone();
+        sorted.sort();
+        assert_eq!(sorted, vec![0, 1, 2, 3]);
+        assert_eq!(path[0], 0);
+        assert!(cost.is_infinite());
     }
 }
