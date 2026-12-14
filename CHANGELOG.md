@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/TheUncharted/held-karp/compare/v0.1.1...v0.1.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **core:** return valid permutation when all remaining tour costs are infinite ([0becb0f](https://github.com/TheUncharted/held-karp/commit/0becb0ff1da81871e224c2c384d1370ca8c47013))
+
 ## [0.1.1](https://github.com/TheUncharted/held-karp/compare/v0.1.0...v0.1.1) (2026-04-21)
 
 
